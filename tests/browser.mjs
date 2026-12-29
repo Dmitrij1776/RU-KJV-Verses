@@ -1,0 +1,94 @@
+import { chromium, firefox, webkit } from 'playwright'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { decodeBkiBytes } from '../pulpit/bki.mjs'
+import { decodeKjv } from '../pulpit/kjv.mjs'
+
+const ru = await decodeBkiBytes(await readFile('extension/data/bki-2025.pulpit'))
+const en = decodeKjv(JSON.parse(await readFile('extension/data/kjv-1769.json')))
+const html = `<!doctype html><meta charset="utf-8"><style>
+  body { margin: 0; padding: 370px 40px 0; font: 20px/2 system-ui }
+  #top { position: absolute; top: 0; right: 6px }
+  </style><span id="top">Генезис 2:5</span>
+  <div>Читайте <span id="ru">1Кор 1:1</span> или <span id="en"><b>1 Cor</b> 1:1</span>.</div>
+  <div contenteditable>Ин. 3:16</div><div id="invalid">John 3:99</div>
+  <button class="verse-number" data-book-name="Генезис" data-chapter-number="2">5</button>
+  <a href="/john3#v16">Иоанна 3:16</a>`
+
+for (const engine of [chromium, firefox, webkit]) {
+  const extension = engine === chromium
+  test(engine.name() + (extension ? ' extension' : ' website'), async t => {
+    const dir = resolve('extension')
+    const browser = extension ? await chromium.launchPersistentContext('', {
+      channel: 'chromium', executablePath: process.env.CHROME_PATH, headless: true,
+      args: ['--disable-extensions-except=' + dir, '--load-extension=' + dir]
+    }) : await engine.launch({ executablePath: engine === firefox ? process.env.FIREFOX_PATH : undefined })
+    t.after(() => browser.close())
+    const page = await browser.newPage()
+    page.setDefaultTimeout(4000)
+    page.on('console', msg => { if (msg.type() === 'warning') console.log(msg.text()) })
+    page.on('pageerror', console.error)
+    await page.context().route('**/*', route => {
+      const match = route.request().url().match(/\/data\/(books-ru|books-lite)\/(\w+)\.json$/)
+      if (!match) return route.fulfill({ contentType: 'text/html', body: html })
+      const bible = match[1] === 'books-ru' ? ru : en
+      const book = bible.books.find(b => b.osis === match[2])
+      const chapters = Array.from({ length: book.chapters }, (_, n) =>
+        bible.getChapter(book.osis, n + 1).map(v => [v.verse, v.text, 0, v.italicSpans]))
+      return route.fulfill({ json: { chapters } })
+    })
+    await page.goto(extension ? 'http://example.test/' : 'https://kingjames.ru/')
+    if (!extension) await page.addScriptTag({ path: 'website.js' })
+    const card = page.locator('[data-kjv-preview]')
+    for (const selector of ['#invalid', '[contenteditable]']) {
+      await page.locator(selector).hover()
+      await page.waitForTimeout(300)
+      assert.equal(await card.count(), 0)
+    }
+    for (const selector of ['#ru', '#en']) {
+      await page.locator(selector).hover()
+      await card.waitFor()
+      assert.equal(await card.locator('p[lang=ru]').textContent(), ru.getVerse('1Cor', 1, 1).text)
+      assert.equal(await card.locator('p[lang=en]').textContent(), en.getVerse('1Cor', 1, 1).text)
+      const box = await card.boundingBox()
+      assert.ok(box.y + box.height <= (await page.locator(selector).boundingBox()).y)
+      const arrow = card.locator('a')
+      await arrow.hover()
+      await page.waitForTimeout(400)
+      assert.equal(await arrow.getAttribute('href'), 'https://kingjames.ru/1cor1#v1')
+      if (process.env.SCREENSHOTS) await page.screenshot({path: '/tmp/verses-' + engine.name() + '.png'})
+      await page.keyboard.press('Escape')
+      await card.waitFor({ state: 'detached' })
+    }
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.locator('#top').hover()
+    await card.waitFor()
+    assert.equal(await card.locator('section').evaluate(n => getComputedStyle(n).colorScheme), 'dark')
+    assert.ok((await card.boundingBox()).y > 20)
+    assert.equal(await card.locator('a').getAttribute('href'), 'https://kingjames.ru/gen2#v5')
+    if (process.env.SCREENSHOTS) await page.screenshot({path: '/tmp/verses-dark-' + engine.name() + '.png'})
+    const opened = page.waitForEvent('popup')
+    await card.locator('a').click()
+    const popup = await opened
+    await popup.waitForURL('https://kingjames.ru/gen2#v5')
+    await popup.close()
+    await page.bringToFront()
+    await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<span id="new">John 3:16–18</span>'))
+    await page.locator('#new').hover()
+    await card.locator('sup').first().waitFor()
+    assert.equal(await card.locator('sup').count(), 6)
+    if (extension) {
+      for (const host of ['kingjames.ru', 'www.kingjames.ru']) {
+        await page.goto('https://' + host + '/')
+        await page.locator('#ru').hover()
+        await page.waitForTimeout(400)
+        assert.equal(await card.count(), 0)
+      }
+    } else {
+      await page.locator('button').hover()
+      await card.locator('a[href$="gen2#v5"]').waitFor()
+    }
+  })
+}
