@@ -319,6 +319,7 @@
       }
     }
     function schedule(event, point) {
+      if (reader && event.target.closest?.(".chapter-outline")) return close();
       clearTimeout(pending);
       if (event.target === card) {
         clearTimeout(leaving);

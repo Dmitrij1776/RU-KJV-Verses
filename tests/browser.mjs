@@ -15,12 +15,13 @@ const html = `<!doctype html><meta charset="utf-8"><style>
   <div>Читайте <span id="ru">1Кор 1:1</span> или <span id="en"><b>1 Cor</b> 1:1</span>.</div>
   <div contenteditable>Ин. 3:16</div><div id="invalid">John 3:99</div>
   <button class="verse-number" data-book-name="Генезис" data-chapter-number="2">5</button>
-  <a href="/john3#v16">Иоанна 3:16</a>`
+  <a href="/john3#v16">Иоанна 3:16</a>
+  <div class="chapter-outline"><a href="#v5"><span>Генезис 2:5</span></a></div>`
 
 for (const engine of [chromium, firefox, webkit]) {
   const extension = engine === chromium
   test(engine.name() + (extension ? ' extension' : ' website'), async t => {
-    const dir = resolve('extension')
+    const dir = resolve(process.env.CHROME_EXTENSION_DIR || 'extension')
     const browser = extension ? await chromium.launchPersistentContext('', {
       channel: 'chromium', executablePath: process.env.CHROME_PATH, headless: true,
       args: ['--disable-extensions-except=' + dir, '--load-extension=' + dir]
@@ -87,7 +88,19 @@ for (const engine of [chromium, firefox, webkit]) {
         assert.equal(await card.count(), 0)
       }
     } else {
+      await page.keyboard.press('Escape')
+      await card.waitFor({ state: 'detached' })
       await page.locator('button').hover()
+      await card.locator('a[href$="gen2#v5"]').waitFor()
+      const outline = page.locator('.chapter-outline a')
+      await outline.locator('span').hover()
+      await card.waitFor({ state: 'detached' })
+      await outline.focus()
+      await page.waitForTimeout(450)
+      assert.equal(await card.count(), 0)
+      await outline.click()
+      assert.equal(new URL(page.url()).hash, '#v5')
+      await page.locator('#top').hover()
       await card.locator('a[href$="gen2#v5"]').waitFor()
     }
   })

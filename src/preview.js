@@ -36,6 +36,8 @@ export function mount(load, reader = false) {
   }
 
   function schedule(event, point) {
+    // Outline links navigate within the chapter. Cancel even a pending preview.
+    if (reader && event.target.closest?.('.chapter-outline')) return close()
     clearTimeout(pending)
     if (event.target === card) {
       clearTimeout(leaving)

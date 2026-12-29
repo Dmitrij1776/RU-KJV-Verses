@@ -6,13 +6,15 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "test:browser": "node --test tests/browser.mjs"
+    "test:browser": "node --test tests/browser.mjs",
+    "package": "npm test && node package-release.mjs"
   },
   "engines": {
     "node": ">=22.18"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "fflate": "0.8.2",
     "playwright": "1.66.1"
   }
 }

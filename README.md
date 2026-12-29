@@ -6,11 +6,15 @@
 
 ## Установка на компьютере
 
-[Скачайте архив проекта](https://github.com/Dmitrij1776/RU-KJV-Verses/archive/refs/heads/main.zip) и распакуйте его. Готовое расширение находится в папке **extension**. Сборка не требуется.
+Выберите файл из [последнего релиза](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest). Для ручной установки сборка не требуется.
 
-- **Chrome 121+**. Откройте `chrome://extensions`, включите режим разработчика, нажмите «Загрузить распакованное расширение» и выберите папку `extension`.
-- **Firefox 140+**. Откройте `about:debugging#/runtime/this-firefox`, нажмите «Загрузить временное дополнение» и выберите `extension/manifest.json`. Для постоянной установки нужна подпись Mozilla.
-- **Safari 18.4+ на macOS**. В дополнительных настройках включите функции для веб-разработчиков. В настройках разработчика нажмите «Add Temporary Extension…» и выберите папку `extension`. [Инструкция Apple](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) описывает также упаковку для постоянной установки.
+| Браузер | Скачать | Установка |
+| --- | --- | --- |
+| Chrome 121+ | [Chrome.zip](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Chrome.zip) | Распакуйте ZIP в отдельную папку. В `chrome://extensions` включите режим разработчика, нажмите «Загрузить распакованное расширение» и выберите эту папку. |
+| Firefox 140+ | [Firefox.xpi](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Firefox.xpi) | В `about:debugging#/runtime/this-firefox` нажмите «Загрузить временное дополнение» и выберите XPI. Без подписи Mozilla расширение действует до перезапуска браузера. |
+| Safari 18.4+ на macOS | [Safari-WebKit.zip](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Safari-WebKit.zip) | В дополнительных настройках включите функции для веб-разработчиков. В настройках разработчика нажмите «Add Temporary Extension…» и выберите ZIP. Временная установка действует до выхода из Safari или до 24 часов. |
+
+Подробные инструкции для [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world), [Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) и [Safari](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
 Разрешите работу на нужных сайтах и обновите уже открытые вкладки. Расширение работает на доступных браузеру страницах HTTP и HTTPS. Оно пропускает поля ввода и редакторы. На kingjames.ru и его поддоменах оно отключено.
 
@@ -36,8 +40,8 @@ npx playwright install chromium firefox webkit
 npm run test:browser
 ```
 
-Команда `npm run build` пересобирает готовые файлы. В `pulpit/` адаптированы загрузчики и разбор ссылок The-Pulpit. Из БКИ в индекс сборки попадают только названия книг и количество стихов. Кандидаты проверяются по границам глав, поддерживаются диапазоны внутри главы. Для фонового процесса используется Web Crypto.
+Команда `npm run build` пересобирает готовые файлы. Команда `npm run package` запускает тесты и создаёт три пакета с отдельными манифестами и файл SHA256SUMS.txt в `release/v<версия>/`. В `pulpit/` адаптированы загрузчики и разбор ссылок The-Pulpit. Из БКИ в индекс сборки попадают только названия книг и количество стихов. Кандидаты проверяются по границам глав, поддерживаются диапазоны внутри главы. Для фонового процесса используется Web Crypto.
 
 ## На сайте kingjames.ru
 
-На [kingjames.ru](https://kingjames.ru/) подсказки работают без расширения. Наведите указатель на номер стиха в читалке или на библейскую ссылку в библиотеке. Чтобы не появлялись две карточки, расширение автоматически отключается на сайте и его поддоменах.
+На [kingjames.ru](https://kingjames.ru/) подсказки работают без расширения. Наведите указатель на номер стиха в читалке или на библейскую ссылку в библиотеке. В «Содержании главы» ссылки сразу ведут к нужному месту без всплывающих карточек. Чтобы не появлялись две карточки, расширение автоматически отключается на сайте и его поддоменах.
