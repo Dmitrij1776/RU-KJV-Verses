@@ -1,0 +1,17 @@
+# RU-KJV-Verses
+
+> Bilingual BKI 2025 (Russian) and KJV 1769 (English) Bible verse hover previews for websites and browser extensions. Part of KingJames.ru.
+
+This repository contains a standalone website script. For a website installation, use the compiled website.js, not the browser extension. The website integration guide includes an HTML example, setup for common frameworks, the Bible data source, troubleshooting, and a verification checklist.
+
+## Website installation
+
+- [Installation guide](https://github.com/Dmitrij1776/RU-KJV-Verses/blob/main/docs/website-installation.md): Complete Russian and English integration instructions.
+- [AGENTS.md](https://github.com/Dmitrij1776/RU-KJV-Verses/blob/main/AGENTS.md): Concise agent-oriented project guidance.
+- [website.js](https://github.com/Dmitrij1776/RU-KJV-Verses/blob/main/website.js): Compiled browser script; download the raw file from a fixed revision.
+
+## Project
+
+- [README](https://github.com/Dmitrij1776/RU-KJV-Verses): Project and browser extension downloads.
+- [KingJames.ru](https://kingjames.ru): Bible reader and verse data source.
+- [Copyright notice](https://github.com/Dmitrij1776/RU-KJV-Verses/blob/main/extension/NOTICE.txt): Code and translation rights.

@@ -105,3 +105,70 @@ for (const engine of [chromium, firefox, webkit]) {
     }
   })
 }
+
+// A third-party site can serve the compiled script from a subdirectory and
+// request book data from another origin without credentials or a referrer.
+test('external website embed', async t => {
+  const { createServer } = await import('node:http')
+  const requests = []
+  const data = createServer((req, res) => {
+    requests.push({ url: req.url, headers: req.headers })
+    const match = /^\/custom-data\/(books-ru|books-lite)\/(\w+)\.json$/.exec(req.url)
+    if (!match) { res.writeHead(404).end(); return }
+    const bible = match[1] === 'books-ru' ? ru : en
+    const book = bible.books.find(b => b.osis === match[2])
+    if (!book) { res.writeHead(404).end(); return }
+    const chapters = Array.from({ length: book.chapters }, (_, n) =>
+      bible.getChapter(book.osis, n + 1).map(v => [v.verse, v.text, 0, v.italicSpans]))
+    res.writeHead(200, {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*'
+    }).end(JSON.stringify({ chapters }))
+  })
+  const bundle = await readFile('website.js')
+  const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () =>
+    resolve('http://127.0.0.1:' + server.address().port)))
+  const dataOrigin = await listen(data)
+  t.after(() => data.close())
+  const site = createServer((req, res) => {
+    if (req.url === '/demo/assets/ru-kjv-verses.js') {
+      res.writeHead(200, { 'Content-Type': 'application/javascript' }).end(bundle)
+    } else {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(
+        html + '<script defer src="/demo/assets/ru-kjv-verses.js" data-kjv-data-base="' +
+        dataOrigin + '/custom-data"></script>')
+    }
+  })
+  const siteOrigin = await listen(site)
+  t.after(() => site.close())
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true })
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  await page.context().addCookies([{ name: 'test', value: 'private', url: dataOrigin }])
+  await page.goto(siteOrigin + '/demo/')
+  await page.waitForTimeout(300)
+  assert.equal(requests.length, 0)
+  await page.locator('#invalid').hover()
+  await page.waitForTimeout(300)
+  assert.equal(requests.length, 0)
+  const card = page.locator('[data-kjv-preview]')
+  await page.locator('#ru').hover()
+  await card.waitFor()
+  assert.equal(await card.locator('p[lang=ru]').textContent(), ru.getVerse('1Cor', 1, 1).text)
+  assert.equal(await card.locator('p[lang=en]').textContent(), en.getVerse('1Cor', 1, 1).text)
+  assert.deepEqual(requests.map(r => r.url).sort(), [
+    '/custom-data/books-lite/1Cor.json',
+    '/custom-data/books-ru/1Cor.json'
+  ])
+  for (const { headers } of requests) {
+    assert.equal(headers.origin, siteOrigin)
+    assert.equal(headers.cookie, undefined)
+    assert.equal(headers.referer, undefined)
+  }
+  await page.keyboard.press('Escape')
+  await card.waitFor({ state: 'detached' })
+  await page.locator('#en').hover()
+  await card.waitFor()
+  assert.equal(requests.length, 2)
+  assert.equal(await card.locator('a').getAttribute('href'), 'https://kingjames.ru/1cor1#v1')
+})

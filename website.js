@@ -358,9 +358,19 @@
   }
 
   // src/website.js
+  var configuredBase = document.currentScript?.getAttribute("data-kjv-data-base")?.trim();
+  var dataBase = new URL(configuredBase || "/data/", location.href);
+  if (!dataBase.pathname.endsWith("/")) dataBase.pathname += "/";
+  dataBase.search = "";
+  dataBase.hash = "";
+  var external = dataBase.origin !== location.origin;
   var current;
   async function edition(folder, book) {
-    const response = await fetch("/data/" + folder + "/" + book + ".json");
+    const url2 = new URL(folder + "/" + book + ".json", dataBase);
+    const response = await fetch(url2, external ? {
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    } : void 0);
     if (!response.ok) throw Error("Book unavailable");
     return (await response.json()).chapters;
   }
@@ -378,5 +388,5 @@
       ru: row(value),
       en: row(en[chapter - 1][first - 1 + i])
     }));
-  }, true);
+  }, !configuredBase);
 })();

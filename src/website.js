@@ -1,9 +1,21 @@
 import { mount } from './preview.js'
 
 // The reader already publishes both editions by book, including italic spans.
+// An explicit data base enables embedding on other websites.
+const configuredBase = document.currentScript?.getAttribute('data-kjv-data-base')?.trim()
+const dataBase = new URL(configuredBase || '/data/', location.href)
+if (!dataBase.pathname.endsWith('/')) dataBase.pathname += '/'
+dataBase.search = ''
+dataBase.hash = ''
+const external = dataBase.origin !== location.origin
+
 let current
 async function edition(folder, book) {
-  const response = await fetch('/data/' + folder + '/' + book + '.json')
+  const url = new URL(folder + '/' + book + '.json', dataBase)
+  const response = await fetch(url, external ? {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer'
+  } : undefined)
   if (!response.ok) throw Error('Book unavailable')
   return (await response.json()).chapters
 }
@@ -19,4 +31,4 @@ mount(async ({ book, chapter, first, last }) => {
   return ru[chapter - 1].slice(first - 1, last).map((value, i) => ({
     ru: row(value), en: row(en[chapter - 1][first - 1 + i])
   }))
-}, true)
+}, !configuredBase)
