@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="418" viewBox="0 0 1000 418" role="img" aria-labelledby="title description">
+  <title id="title">Подсказки стихов в светлой и темной темах</title>
+  <desc id="description">Пример наведения курсора на Генезис 1:1. Всплывающая карточка показывает тот же стих на русском и английском языках.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#25201a" flood-opacity=".15"/>
+    </filter>
+    <filter id="dark-shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="20" y="23" font-size="13" font-weight="600" fill="#77736c" letter-spacing="1.2">СВЕТЛАЯ ТЕМА</text>
+    <text x="520" y="23" font-size="13" font-weight="600" fill="#77736c" letter-spacing="1.2">ТЕМНАЯ ТЕМА</text>
+
+    <rect x="20" y="38" width="460" height="366" rx="18" fill="#f3f1ec" stroke="#dedbd3"/>
+    <rect x="20" y="38" width="460" height="42" rx="18" fill="#e9e6df"/>
+    <path d="M20 61v19h460V61" fill="#e9e6df"/>
+    <circle cx="40" cy="59" r="4.5" fill="#cc8074"/>
+    <circle cx="54" cy="59" r="4.5" fill="#c6a86a"/>
+    <circle cx="68" cy="59" r="4.5" fill="#86a47a"/>
+    <rect x="98" y="48" width="304" height="22" rx="7" fill="#f7f5f0"/>
+    <text x="250" y="63" text-anchor="middle" font-size="11" fill="#737169">Статья · Чтение</text>
+    <g fill="#cccbc3">
+      <rect x="56" y="110" width="306" height="10" rx="5"/>
+      <rect x="56" y="134" width="350" height="6" rx="3"/>
+      <rect x="56" y="149" width="258" height="6" rx="3"/>
+      <rect x="56" y="355" width="350" height="6" rx="3"/>
+      <rect x="56" y="370" width="275" height="6" rx="3"/>
+    </g>
+    <!-- Card proportions, colors and typography follow the extension UI. -->
+    <rect x="57" y="171" width="386" height="143" rx="15" fill="#fffefa" stroke="#e5e2db" filter="url(#shadow)"/>
+    <text x="75" y="195" fill="#23221f" font-size="13" font-weight="600">Генезис 1:1</text>
+    <rect x="401" y="180" width="30" height="30" rx="8" fill="#efede6"/>
+    <path d="M411 200l10-10m-8 0h8v8" stroke="#686660" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-family="Georgia, Times New Roman, serif">
+      <text x="75" y="223" fill="#23221f" font-size="17">В начале Бог сотворил небо и землю.</text>
+      <path d="M75 240h350" stroke="#e5e2db"/>
+      <text x="75" y="263" fill="#686660" font-size="14">In the beginning God created the heaven</text>
+      <text x="75" y="283" fill="#686660" font-size="14">and the earth.</text>
+      <text x="187" y="338" fill="#555b77" font-size="16" font-weight="600">Генезис 1:1</text>
+      <path d="M187 342h92" stroke="#555b77" stroke-dasharray="3 3"/>
+    </g>
+    <path d="M284 337l7 20 4-8 8-4Z" fill="#262522" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <rect x="520" y="38" width="460" height="366" rx="18" fill="#1d1d1c" stroke="#383836"/>
+    <rect x="520" y="38" width="460" height="42" rx="18" fill="#292927"/>
+    <path d="M520 61v19h460V61" fill="#292927"/>
+    <circle cx="540" cy="59" r="4.5" fill="#cc8074"/>
+    <circle cx="554" cy="59" r="4.5" fill="#c6a86a"/>
+    <circle cx="568" cy="59" r="4.5" fill="#86a47a"/>
+    <rect x="598" y="48" width="304" height="22" rx="7" fill="#353533"/>
+    <text x="750" y="63" text-anchor="middle" font-size="11" fill="#b7b6af">Статья · Чтение</text>
+    <g fill="#3c3b38">
+      <rect x="556" y="110" width="306" height="10" rx="5"/>
+      <rect x="556" y="134" width="350" height="6" rx="3"/>
+      <rect x="556" y="149" width="258" height="6" rx="3"/>
+      <rect x="556" y="355" width="350" height="6" rx="3"/>
+      <rect x="556" y="370" width="275" height="6" rx="3"/>
+    </g>
+    <rect x="557" y="171" width="386" height="143" rx="15" fill="#242422" stroke="#42423f" filter="url(#dark-shadow)"/>
+    <text x="575" y="195" fill="#f5f3ed" font-size="13" font-weight="600">Генезис 1:1</text>
+    <rect x="901" y="180" width="30" height="30" rx="8" fill="#393937"/>
+    <path d="M911 200l10-10m-8 0h8v8" stroke="#b7b6af" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-family="Georgia, Times New Roman, serif">
+      <text x="575" y="223" fill="#f5f3ed" font-size="17">В начале Бог сотворил небо и землю.</text>
+      <path d="M575 240h350" stroke="#42423f"/>
+      <text x="575" y="263" fill="#b7b6af" font-size="14">In the beginning God created the heaven</text>
+      <text x="575" y="283" fill="#b7b6af" font-size="14">and the earth.</text>
+      <text x="687" y="338" fill="#c2c8e3" font-size="16" font-weight="600">Генезис 1:1</text>
+      <path d="M687 342h92" stroke="#c2c8e3" stroke-dasharray="3 3"/>
+    </g>
+    <path d="M784 337l7 20 4-8 8-4Z" fill="#f5f3ed" stroke="#242422" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>
