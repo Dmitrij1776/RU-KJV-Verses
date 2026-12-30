@@ -11,10 +11,10 @@
 | Браузер | Скачать | Установка |
 | --- | --- | --- |
 | Chrome 121+ | [Chrome.zip](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Chrome.zip) | Распакуйте ZIP в отдельную папку. В `chrome://extensions` включите режим разработчика, нажмите «Загрузить распакованное расширение» и выберите эту папку. |
-| Firefox 140+ | [Firefox.xpi](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Firefox.xpi) | В `about:debugging#/runtime/this-firefox` нажмите «Загрузить временное дополнение» и выберите XPI. Без подписи Mozilla расширение действует до перезапуска браузера. |
+| Firefox 140+ | [Firefox.xpi (подписано Mozilla)](https://raw.githubusercontent.com/Dmitrij1776/RU-KJV-Verses/main/distribution/firefox/RU-KJV-Verses-1.0.0.xpi) | Скачайте XPI, откройте `about:addons`, в меню с шестеренкой выберите «Установить дополнение из файла…» и укажите XPI. Расширение останется установленным после перезапуска. |
 | Safari 18.4+ на macOS | [Safari-WebKit.zip](https://github.com/Dmitrij1776/RU-KJV-Verses/releases/latest/download/RU-KJV-Verses-Safari-WebKit.zip) | В дополнительных настройках включите функции для веб-разработчиков. В настройках разработчика нажмите «Add Temporary Extension…» и выберите ZIP. Временная установка действует до выхода из Safari или до 24 часов. |
 
-Подробные инструкции для [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world), [Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) и [Safari](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+Подробные инструкции для [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world), [Firefox](https://extensionworkshop.com/documentation/publish/install-self-distributed/) и [Safari](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
 Разрешите работу на нужных сайтах и обновите уже открытые вкладки. Расширение работает на доступных браузеру страницах HTTP и HTTPS. Оно пропускает поля ввода и редакторы. На kingjames.ru и его поддоменах оно отключено.
 
